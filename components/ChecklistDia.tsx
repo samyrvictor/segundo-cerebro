@@ -14,7 +14,6 @@ interface Props {
 // quando terminar. Sem lista fixa por trás — cada dia é editado na hora.
 export function ChecklistDia({ data, onMudou }: Props) {
   const [itens, setItens] = useState<ItemDia[] | null>(null);
-  const [sugestoes, setSugestoes] = useState<string[]>([]);
   const [novo, setNovo] = useState("");
   const [erro, setErro] = useState<string | null>(null);
 
@@ -25,7 +24,6 @@ export function ChecklistDia({ data, onMudou }: Props) {
       .then((d) => {
         if (cancelado) return;
         setItens(d.itens ?? []);
-        setSugestoes(d.sugestoes ?? []);
         setErro(null);
       })
       .catch(() => {
@@ -83,8 +81,6 @@ export function ChecklistDia({ data, onMudou }: Props) {
 
   if (itens === null) return <p className="px-2 py-2 text-sm text-muted">{erro ?? "Carregando…"}</p>;
 
-  const sugestoesRestantes = sugestoes.filter((s) => !itens.some((i) => i.texto === s));
-
   return (
     <div>
       <ul className="flex flex-col">
@@ -124,21 +120,6 @@ export function ChecklistDia({ data, onMudou }: Props) {
           Adicionar
         </button>
       </form>
-
-      {sugestoesRestantes.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-1.5 px-1">
-          {sugestoesRestantes.map((s) => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => adicionar(s)}
-              className="rounded-full bg-black/[0.05] px-2.5 py-1 text-xs text-muted hover:bg-black/[0.08]"
-            >
-              + {s}
-            </button>
-          ))}
-        </div>
-      )}
 
       {erro && <p className="mt-2 px-2 text-sm text-danger">{erro}</p>}
     </div>
