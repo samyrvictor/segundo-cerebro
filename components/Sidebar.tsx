@@ -11,6 +11,7 @@ const ITENS = [
   { href: "/pomodoro", label: "Pomodoro", icon: IconePomodoro },
   { href: "/ingles", label: "Inglês", icon: IconeIngles },
   { href: "/estudos", label: "Estudos", icon: IconeEstudos },
+  { href: "/trilha", label: "Trilha", icon: IconeTrilha },
   { href: "/buscar", label: "Buscar", icon: IconeBuscar },
   { href: "/grafo", label: "Grafo", icon: IconeGrafo },
   { href: "/texto", label: "Texto", icon: IconeTexto },
@@ -161,6 +162,16 @@ function IconeEstudos() {
     <IconBase>
       <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z" />
       <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" />
+    </IconBase>
+  );
+}
+
+function IconeTrilha() {
+  return (
+    <IconBase>
+      <circle cx="6" cy="18" r="2" />
+      <circle cx="18" cy="6" r="2" />
+      <path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16" />
     </IconBase>
   );
 }
