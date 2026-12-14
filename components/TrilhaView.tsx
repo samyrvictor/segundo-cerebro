@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check } from "./Check";
-import { SEMANAS, URLS_TRILHA } from "@/lib/trilha";
+import { SEMANAS, URLS_TRILHA, linkDaAula } from "@/lib/trilha";
 
 // Progresso antigo, de quando a trilha salvava só no navegador. Migrado pro Supabase no 1º load.
 const CHAVE_ANTIGA = "trilha-consultoria-ia";
@@ -62,7 +62,7 @@ export function TrilhaView() {
                 <li key={url} className="flex items-center gap-2">
                   <Check feito={feitas.includes(url)} label={titulo} onToggle={() => alternar(url)} />
                   <a
-                    href={url}
+                    href={linkDaAula(url)}
                     target="_blank"
                     rel="noreferrer"
                     className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-primary-strong hover:bg-black/[0.04]"

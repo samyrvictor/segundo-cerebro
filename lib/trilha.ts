@@ -1,6 +1,9 @@
+import { slugify } from "./slug";
+
 // Fonte da verdade da ordem: Samyr-OS/Estudos/trilha-consultoria-ia.md
 const YT = (id: string) => `https://www.youtube.com/watch?v=${id}`;
-const GH = (p: string) => `https://github.com/samyrvictor/ia-arsenal-estudos/blob/main/${p}`;
+const GH_BASE = "https://github.com/samyrvictor/ia-arsenal-estudos/blob/main/";
+const GH = (p: string) => GH_BASE + p;
 const TD = (f: string) => GH(`instagram-teardowns/youtube-teardowns/${f}`);
 const NC = (f: string) => GH(`sanc-os/notas-canais/${f}`);
 
@@ -153,3 +156,12 @@ export const SEMANAS: { nome: string; aulas: Aula[] }[] = [
 
 // Só estas URLs podem ser marcadas (a API valida contra isto).
 export const URLS_TRILHA = new Set(SEMANAS.flatMap((s) => s.aulas.map(([, url]) => url)));
+
+// O repo do GitHub é privado (dá 404 deslogado), então as notas abrem dentro do app,
+// copiadas pra `fontes` por scripts/trilha-notas.ts. A URL do GitHub segue como id do progresso.
+export const caminhoNoArsenal = (url: string) => (url.startsWith(GH_BASE) ? url.slice(GH_BASE.length) : null);
+export const slugDaNota = (caminho: string) => `trilha-${slugify(caminho.split("/").pop()!.replace(/\.md$/, ""))}`;
+export function linkDaAula(url: string) {
+  const caminho = caminhoNoArsenal(url);
+  return caminho ? `/nota/${slugDaNota(caminho)}` : url;
+}

@@ -9,6 +9,7 @@
     "lint": "eslint",
     "sincronizar": "tsx scripts/sincronizar.ts",
     "videos": "tsx scripts/videos.ts",
+    "trilha-notas": "tsx scripts/trilha-notas.ts",
     "test:sync": "tsx --test scripts/decidir.test.ts"
   },
   "dependencies": {
